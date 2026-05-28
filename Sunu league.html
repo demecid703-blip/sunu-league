@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 SUNU LEAGUE MANAGER</title>
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #ff006e;
+            --accent: #ffbe0b;
+            --bg: #0a0e27;
+            --surface: #161b33;
+            --text: #ffffff;
+            --text-secondary: #b0bec5;
+            --border: rgba(0, 212, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #0f1430 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--surface) 0%, #1e2749 100%);
+            border-bottom: 2px solid var(--border);
+            padding: 20px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-user {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .header-user p {
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--surface) 0%, #1e2749 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 300ms;
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.05);
+        }
+
+        .card:hover {
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 8px 24px rgba(0, 212, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 300ms;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #00a0cc);
+            color: var(--bg);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), #cc0050);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), #ffb000);
+            color: var(--bg);
+            box-shadow: 0 0 20px rgba(255, 190, 11, 0.3);
+        }
+
+        .btn-accent:hover {
+            box-shadow: 0 0 30px rgba(255, 190, 11, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00ff88, #00cc66);
+            color: var(--bg);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        input, textarea, select {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            color: var(--text);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 300ms;
+            width: 100%;
+            font-family: inherit;
+            margin-bottom: 12px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: linear-gradient(135deg, var(--surface) 0%, #1e2749 100%);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.05);
+        }
+
+        thead {
+            background: rgba(0, 212, 255, 0.1);
+            border-bottom: 2px solid var(--border);
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+        }
+
+        .badge-primary {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--text);
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 300ms;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: var(--bg);
+        }
+
+        .tab-content {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error {
+            background: rgba(255, 22, 84, 0.2);
+            border: 2px solid #ff1654;
+            color: #ff1654;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .success {
+            background: rgba(0, 255, 136, 0.2);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // État global
+        const state = {
+            currentUser: null,
+            currentTournament: null,
+            tournaments: JSON.parse(localStorage.getItem('tournaments')) || [],
+            currentView: 'home',
+            currentTab: 'standings'
+        };
+
+        // Générateur de code
+        function generateCode() {
+            return Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+        // Sauvegarder les tournois
+        function saveTournaments() {
+            localStorage.setItem('tournaments', JSON.stringify(state.tournaments));
+        }
+
+        // Créer un tournoi
+        function createTournament(formData) {
+            const tournament = {
+                id: Date.now().toString(),
+                name: formData.name,
+                description: formData.description,
+                format: formData.format,
+                accessCode: generateCode(),
+                admin: formData.admin,
+                createdAt: new Date().toISOString(),
+                status: 'planning',
+                teams: [],
+                matches: [],
+                createdBy: 'admin'
+            };
+            state.tournaments.push(tournament);
+            saveTournaments();
+            return tournament;
+        }
+
+        // Ajouter une équipe
+        function addTeam(tournamentId, teamData) {
+            const tournament = state.tournaments.find(t => t.id === tournamentId);
+            if (tournament) {
+                const team = {
+                    id: Date.now().toString(),
+                    name: teamData.name,
+                    logo: teamData.logo || '⚽',
+                    wins: 0,
+                    draws: 0,
+                    losses: 0,
+                    points: 0,
+                    goalsFor: 0,
+                    goalsAgainst: 0,
+                    players: []
+                };
+                tournament.teams.push(team);
+                saveTournaments();
+                return team;
+            }
+        }
+
+        // Ajouter un joueur
+        function addPlayer(tournamentId, teamId, playerData) {
+            const tournament = state.tournaments.find(t => t.id === tournamentId);
+            if (tournament) {
+                const team = tournament.teams.find(t => t.id === teamId);
+                if (team) {
+                    const player = {
+                        id: Date.now().toString(),
+                        name: playerData.name,
+                        number: playerData.number,
+                        goals: 0,
+                        assists: 0
+                    };
+                    team.players.push(player);
+                    saveTournaments();
+                    return player;
+                }
+            }
+        }
+
+        // Ajouter un match
+        function addMatch(tournamentId, matchData) {
+            const tournament = state.tournaments.find(t => t.id === tournamentId);
+            if (tournament) {
+                const match = {
+                    id: Date.now().toString(),
+                    homeTeamId: matchData.homeTeamId,
+                    awayTeamId: matchData.awayTeamId,
+                    homeScore: 0,
+                    awayScore: 0,
+                    date: matchData.date,
+                    status: 'scheduled'
+                };
+                tournament.matches.push(match);
+                saveTournaments();
+                return match;
+            }
+        }
+
+        // Mettre à jour un score
+        function updateScore(tournamentId, matchId, homeScore, awayScore) {
+            const tournament = state.tournaments.find(t => t.id === tournamentId);
+            if (tournament) {
+                const match = tournament.matches.find(m => m.id === matchId);
+                if (match) {
+                    match.homeScore = homeScore;
+                    match.awayScore = awayScore;
+                    match.status = 'finished';
+                    
+                    // Recalculer les standings
+                    const homeTeam = tournament.teams.find(t => t.id === match.homeTeamId);
+                    const awayTeam = tournament.teams.find(t => t.id === match.awayTeamId);
+                    
+                    if (homeTeam && awayTeam) {
+                        if (homeScore > awayScore) {
+                            homeTeam.wins++;
+                            awayTeam.losses++;
+                            homeTeam.points += 3;
+                        } else if (awayScore > homeScore) {
+                            awayTeam.wins++;
+                            homeTeam.losses++;
+                            awayTeam.points += 3;
+                        } else {
+                            homeTeam.draws++;
+                            awayTeam.draws++;
+                            homeTeam.points += 1;
+                            awayTeam.points += 1;
+                        }
+                        
+                        homeTeam.goalsFor += homeScore;
+                        homeTeam.goalsAgainst += awayScore;
+                        awayTeam.goalsFor += awayScore;
+                        awayTeam.goalsAgainst += homeScore;
+                    }
+                    
+                    saveTournaments();
+                }
+            }
+        }
+
+        // Calculer les standings
+        function getStandings(tournament) {
+            return [...tournament.teams].sort((a, b) => {
+                if (b.points !== a.points) return b.points - a.points;
+                const aDiff = a.goalsFor - a.goalsAgainst;
+                const bDiff = b.goalsFor - b.goalsAgainst;
+                return bDiff - aDiff;
+            });
+        }
+
+        // Rendu - Page d'accueil
+        function renderHome() {
+            return `
+                <div class="container">
+                    <div style="text-align: center; margin-top: 60px;">
+                        <h1 style="font-size: 3rem; margin-bottom: 20px;">🎮 SUNU LEAGUE</h1>
+                        <p style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 50px;">
+                            Plateforme de gestion de tournois eFootball
+                        </p>
+
+                        <div class="grid" style="margin-top: 50px;">
+                            <div class="card" style="cursor: pointer;" onclick="setView('create-form')">
+                                <h2 style="margin-bottom: 20px; color: var(--accent);">Créer un Tournoi</h2>
+                                <p style="margin-bottom: 20px; color: var(--text-secondary);">
+                                    Vous êtes l'organisateur ? Créez votre tournoi
+                                </p>
+                                <button class="btn btn-accent" style="width: 100%;">Créer Maintenant</button>
+                            </div>
+
+                            <div class="card" style="cursor: pointer;" onclick="setView('access-form')">
+                                <h2 style="margin-bottom: 20px; color: var(--primary);">Accéder à un Tournoi</h2>
+                                <p style="margin-bottom: 20px; color: var(--text-secondary);">
+                                    Entrez le code d'accès que vous avez reçu
+                                </p>
+                                <button class="btn btn-primary" style="width: 100%;">Accéder</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Rendu - Formulaire de création
+        function renderCreateForm() {
+            return `
+                <div class="container">
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="setView('home')" class="btn btn-outline" style="margin-bottom: 30px;">← Retour</button>
+                        
+                        <div style="max-width: 600px; margin: 0 auto;">
+                            <div class="card">
+                                <h2 style="margin-bottom: 30px;">Créer un Tournoi</h2>
+                                <form onsubmit="handleCreateTournament(event)">
+                                    <div class="form-group">
+                                        <label>Votre Nom *</label>
+                                        <input type="text" id="adminName" required placeholder="Admin">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Nom du Tournoi *</label>
+                                        <input type="text" id="tournamentName" required placeholder="Championship 2024">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Description</label>
+                                        <textarea id="tournamentDesc" placeholder="Description..."></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label>Format</label>
+                                        <select id="tournamentFormat">
+                                            <option value="championship">Championnat</option>
+                                            <option value="cup">Coupe</option>
+                                            <option value="knockout">Élimination</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 20px;">Créer</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Rendu - Formulaire d'accès
+        function renderAccessForm() {
+            return `
+                <div class="container">
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="setView('home')" class="btn btn-outline" style="margin-bottom: 30px;">← Retour</button>
+                        
+                        <div style="max-width: 600px; margin: 0 auto;">
+                            <div class="card">
+                                <h2 style="margin-bottom: 30px;">Accéder à un Tournoi</h2>
+                                <form onsubmit="handleAccessTournament(event)">
+                                    <div class="form-group">
+                                        <label>Code d'Accès (6 caractères)</label>
+                                        <input type="text" id="accessCode" maxlength="6" placeholder="ABC123" style="font-size: 1.2rem; text-align: center; letter-spacing: 2px;">
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Accéder</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Rendu - Page tournoi
+        function renderTournament() {
+            const tournament = state.currentTournament;
+            if (!tournament) return renderHome();
+
+            const standings = getStandings(tournament);
+
+            let content = '';
+
+            if (state.currentTab === 'standings') {
+                content = `
+                    <h2 style="margin-bottom: 20px;">🏆 Classement</h2>
+                    ${tournament.teams.length > 0 ? `
+                        <div class="card">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Rang</th>
+                                        <th>Équipe</th>
+                                        <th>J</th>
+                                        <th>G</th>
+                                        <th>N</th>
+                                        <th>P</th>
+                                        <th>BP</th>
+                                        <th>BC</th>
+                                        <th>Diff</th>
+                                        <th>Pts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${standings.map((team, idx) => `
+                                        <tr>
+                                            <td style="font-weight: bold; color: var(--primary);">${idx + 1}</td>
+                                            <td><strong>${team.logo} ${team.name}</strong></td>
+                                            <td>${team.wins + team.draws + team.losses}</td>
+                                            <td style="color: #00ff88;">${team.wins}</td>
+                                            <td>${team.draws}</td>
+                                            <td style="color: #ff1654;">${team.losses}</td>
+                                            <td>${team.goalsFor}</td>
+                                            <td>${team.goalsAgainst}</td>
+                                            <td style="color: ${team.goalsFor - team.goalsAgainst > 0 ? '#00ff88' : '#ff1654'}; font-weight: bold;">${team.goalsFor - team.goalsAgainst}</td>
+                                            <td style="color: var(--primary); font-weight: bold; font-size: 1.1rem;">${team.points}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : `
+                        <div class="card" style="text-align: center; color: var(--text-secondary);">
+                            Aucune équipe pour le moment
+                        </div>
+                    `}
+                `;
+            } else if (state.currentTab === 'teams') {
+                content = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">👥 Équipes</h2>
+                        <button class="btn btn-accent" onclick="setView('add-team')">+ Ajouter Équipe</button>
+                    </div>
+                    ${tournament.teams.length > 0 ? `
+                        <div class="grid">
+                            ${tournament.teams.map(team => `
+                                <div class="card">
+                                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">${team.logo} ${team.name}</h3>
+                                    <p><strong>${team.players.length}</strong> joueurs</p>
+                                    <p style="color: var(--primary); margin-bottom: 15px;"><strong>${team.points}</strong> points</p>
+                                    <button class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;" onclick="setView('add-player-' + '${team.id}')">+ Joueur</button>
+                                    ${team.players && team.players.length > 0 ? `
+                                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
+                                            <p style="font-size: 0.9rem; color: var(--text-secondary);">Joueurs:</p>
+                                            ${team.players.map(p => `
+                                                <p style="font-size: 0.85rem; margin: 3px 0;">#${p.number} ${p.name}</p>
+                                            `).join('')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `
+                        <div class="card" style="text-align: center; color: var(--text-secondary);">
+                            Aucune équipe pour le moment
+                        </div>
+                    `}
+                `;
+            } else if (state.currentTab === 'matches') {
+                content = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="margin: 0;">📅 Matchs</h2>
+                        <button class="btn btn-accent" onclick="setView('add-match')">+ Ajouter Match</button>
+                    </div>
+                    ${tournament.matches.length > 0 ? `
+                        ${tournament.matches.map(match => {
+                            const homeTeam = tournament.teams.find(t => t.id === match.homeTeamId);
+                            const awayTeam = tournament.teams.find(t => t.id === match.awayTeamId);
+                            return `
+                                <div class="card" style="margin-bottom: 15px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="flex: 1;">
+                                            <p><strong>${homeTeam?.logo} ${homeTeam?.name}</strong> vs <strong>${awayTeam?.logo} ${awayTeam?.name}</strong></p>
+                                            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                                                ${match.date ? new Date(match.date).toLocaleDateString('fr-FR') : 'Date à déterminer'}
+                                            </p>
+                                        </div>
+                                        <div style="text-align: center; margin-right: 20px;">
+                                            <p style="font-size: 2rem; font-weight: bold; color: var(--primary);">
+                                                ${match.homeScore} - ${match.awayScore}
+                                            </p>
+                                            <span class="badge ${match.status === 'finished' ? 'badge-success' : 'badge-primary'}">
+                                                ${match.status === 'finished' ? 'TERMINÉ' : 'PROGRAMMÉ'}
+                                            </span>
+                                        </div>
+                                        ${match.status !== 'finished' ? `
+                                            <div style="display: flex; gap: 10px;">
+                                                <input type="number" min="0" placeholder="Score" id="hs${match.id}" style="width: 60px;">
+                                                <input type="number" min="0" placeholder="Score" id="as${match.id}" style="width: 60px;">
+                                                <button class="btn btn-success" style="padding: 8px 12px;" onclick="handleUpdateScore('${match.id}')">Valider</button>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    ` : `
+                        <div class="card" style="text-align: center; color: var(--text-secondary);">
+                            Aucun match programmé
+                        </div>
+                    `}
+                `;
+            }
+
+            return `
+                <div class="container">
+                    <div class="header" style="margin-top: 0;">
+                        <div class="header-content">
+                            <div>
+                                <h1>${tournament.name}</h1>
+                                <p style="color: var(--text-secondary); margin-top: 5px;">Code: <strong>${tournament.accessCode}</strong></p>
+                            </div>
+                            <div class="header-user">
+                                <p>${state.currentUser?.name || 'User'}</p>
+                                <button class="btn btn-secondary" onclick="setView('home')">Accueil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tabs">
+                        <button class="tab-btn ${state.currentTab === 'standings' ? 'active' : ''}" onclick="setTab('standings')">STANDINGS</button>
+                        <button class="tab-btn ${state.currentTab === 'matches' ? 'active' : ''}" onclick="setTab('matches')">MATCHES</button>
+                        <button class="tab-btn ${state.currentTab === 'teams' ? 'active' : ''}" onclick="setTab('teams')">ÉQUIPES</button>
+                    </div>
+
+                    <div class="tab-content">
+                        ${content}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Rendu - Ajouter équipe
+        function renderAddTeam() {
+            return `
+                <div class="container" style="margin-top: 30px;">
+                    <button onclick="setView('tournament')" class="btn btn-outline" style="margin-bottom: 30px;">← Retour</button>
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <div class="card">
+                            <h2 style="margin-bottom: 30px;">Ajouter une Équipe</h2>
+                            <form onsubmit="handleAddTeam(event)">
+                                <div class="form-group">
+                                    <label>Nom de l'équipe</label>
+                                    <input type="text" id="teamName" placeholder="FC Barcelona" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Logo (emoji)</label>
+                                    <input type="text" id="teamLogo" placeholder="⚽" maxlength="2" value="⚽">
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%; margin-right: 10px;">Créer</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Rendu - Ajouter joueur
+        function renderAddPlayer(teamId) {
+            return `
+                <div class="container" style="margin-top: 30px;">
+                    <button onclick="setView('tournament')" class="btn btn-outline" style="margin-bottom: 30px;">← Retour</button>
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <div class="card">
+                            <h2 style="margin-bottom: 30px;">Ajouter un Joueur</h2>
+                            <form onsubmit="handleAddPlayer(event, '${teamId}')">
+                                <div class="form-group">
+                                    <label>Nom du joueur</label>
+                                    <input type="text" id="playerName" placeholder="Messi" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Numéro</label>
+                                    <input type="number" id="playerNumber" placeholder="10" required>
+                                </div>
+                                <button type="submit" class="btn btn-success" style="width: 100%;">Ajouter</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Rendu - Ajouter match
+        function renderAddMatch() {
+            const tournament = state.currentTournament;
+            return `
+                <div class="container" style="margin-top: 30px;">
+                    <button onclick="setView('tournament')" class="btn btn-outline" style="margin-bottom: 30px;">← Retour</button>
+                    <div style="max-width: 600px; margin: 0 auto;">
+                        <div class="card">
+                            <h2 style="margin-bottom: 30px;">Ajouter un Match</h2>
+                            <form onsubmit="handleAddMatch(event)">
+                                <div class="form-group">
+                                    <label>Équipe domicile</label>
+                                    <select id="homeTeam" required>
+                                        <option value="">-- Sélectionnez --</option>
+                                        ${tournament.teams.map(t => `<option value="${t.id}">${t.logo} ${t.name}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Équipe extérieure</label>
+                                    <select id="awayTeam" required>
+                                        <option value="">-- Sélectionnez --</option>
+                                        ${tournament.teams.map(t => `<option value="${t.id}">${t.logo} ${t.name}</option>`).join('')}
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Date</label>
+                                    <input type="date" id="matchDate">
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Créer</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Gestion des événements
+        function handleCreateTournament(e) {
+            e.preventDefault();
+            const name = document.getElementById('tournamentName').value;
+            const admin = document.getElementById('adminName').value;
+            const desc = document.getElementById('tournamentDesc').value;
+            const format = document.getElementById('tournamentFormat').value;
+
+            if (!name || !admin) {
+                alert('Remplissez tous les champs requis');
+                return;
+            }
+
+            const tournament = createTournament({ name, admin, description: desc, format });
+            state.currentUser = { name: admin, role: 'admin' };
+            state.currentTournament = tournament;
+            state.currentView = 'tournament';
+            render();
+        }
+
+        function handleAccessTournament(e) {
+            e.preventDefault();
+            const code = document.getElementById('accessCode').value.toUpperCase();
+
+            if (!code.trim()) {
+                alert('Entrez un code');
+                return;
+            }
+
+            const tournament = state.tournaments.find(t => t.accessCode === code);
+            if (tournament) {
+                state.currentUser = { name: 'Spectateur', role: 'spectator' };
+                state.currentTournament = tournament;
+                state.currentView = 'tournament';
+                render();
+            } else {
+                alert('Code invalide');
+            }
+        }
+
+        function handleAddTeam(e) {
+            e.preventDefault();
+            const name = document.getElementById('teamName').value;
+            const logo = document.getElementById('teamLogo').value;
+
+            if (!name) {
+                alert('Entrez un nom');
+                return;
+            }
+
+            addTeam(state.currentTournament.id, { name, logo });
+            state.currentView = 'tournament';
+            state.currentTab = 'teams';
+            render();
+        }
+
+        function handleAddPlayer(e, teamId) {
+            e.preventDefault();
+            const name = document.getElementById('playerName').value;
+            const number = document.getElementById('playerNumber').value;
+
+            if (!name || !number) {
+                alert('Remplissez tous les champs');
+                return;
+            }
+
+            addPlayer(state.currentTournament.id, teamId, { name, number });
+            state.currentView = 'tournament';
+            state.currentTab = 'teams';
+            render();
+        }
+
+        function handleAddMatch(e) {
+            e.preventDefault();
+            const homeTeamId = document.getElementById('homeTeam').value;
+            const awayTeamId = document.getElementById('awayTeam').value;
+            const date = document.getElementById('matchDate').value;
+
+            if (!homeTeamId || !awayTeamId) {
+                alert('Sélectionnez 2 équipes');
+                return;
+            }
+
+            if (homeTeamId === awayTeamId) {
+                alert('Sélectionnez 2 équipes différentes');
+                return;
+            }
+
+            addMatch(state.currentTournament.id, { homeTeamId, awayTeamId, date });
+            state.currentView = 'tournament';
+            state.currentTab = 'matches';
+            render();
+        }
+
+        function handleUpdateScore(matchId) {
+            const homeScore = parseInt(document.getElementById('hs' + matchId).value) || 0;
+            const awayScore = parseInt(document.getElementById('as' + matchId).value) || 0;
+
+            updateScore(state.currentTournament.id, matchId, homeScore, awayScore);
+            render();
+        }
+
+        function setView(view) {
+            if (view.startsWith('add-player-')) {
+                const teamId = view.substring(11);
+                state.currentView = 'add-player';
+                state.selectedTeamId = teamId;
+            } else if (view.startsWith('create-form')) {
+                state.currentView = 'create-form';
+            } else if (view === 'access-form') {
+                state.currentView = 'access-form';
+            } else {
+                state.currentView = view;
+            }
+            render();
+        }
+
+        function setTab(tab) {
+            state.currentTab = tab;
+            render();
+        }
+
+        // Rendu principal
+        function render() {
+            const app = document.getElementById('app');
+            let html = '';
+
+            if (state.currentView === 'home') {
+                html = renderHome();
+            } else if (state.currentView === 'create-form') {
+                html = renderCreateForm();
+            } else if (state.currentView === 'access-form') {
+                html = renderAccessForm();
+            } else if (state.currentView === 'tournament') {
+                html = renderTournament();
+            } else if (state.currentView === 'add-team') {
+                html = renderAddTeam();
+            } else if (state.currentView === 'add-player') {
+                html = renderAddPlayer(state.selectedTeamId);
+            } else if (state.currentView === 'add-match') {
+                html = renderAddMatch();
+            }
+
+            app.innerHTML = html;
+        }
+
+        // Initialisation
+        render();
+    </script>
+</body>
+</html>
